@@ -21,6 +21,7 @@
   - `gameReleasesRepo`: `SpectraLabGames/VoxelEvolution-Releases` (`game-manifest.json`);
   - `launcherReleasesRepo`: `SpectraLabGames/SpectraHub-Releases` (`launcher-manifest.json` и `runtimes.json`).
 - Спецификация JSON-контракта для **SpectraHub** зафиксирована в [Docs/API_CONTRACT.md](Docs/API_CONTRACT.md). Любые несовместимые изменения требуют повышения мажорной версии (`/api/v2/*`).
+- **ОБЯЗАТЕЛЬНО ЧИТАТЬ ПЕРЕД КАЖДЫМ РЕЛИЗОМ:** [../SpectraHub/Docs/RELEASE_RULES.md](../SpectraHub/Docs/RELEASE_RULES.md) — правила версионирования, проверки `launcher-manifest.json`, сборки и деплоя релизов.
 
 ## 4. Команды сборки и проверки
 ```bash

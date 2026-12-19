@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sortChangelogFeedDesc, sortReleasesDesc } from './semver.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT_DIR = path.join(ROOT_DIR, 'content');
@@ -22,14 +23,6 @@ function assertString(value, label) {
   if (typeof value !== 'string' || value.trim().length === 0) {
     throw new Error(`Invalid or missing string field: ${label}`);
   }
-}
-
-function sortReleasesDesc(a, b) {
-  const timeDiff = Date.parse(b.publishedAtUtc) - Date.parse(a.publishedAtUtc);
-  if (Number.isFinite(timeDiff) && timeDiff !== 0) {
-    return timeDiff;
-  }
-  return b.version.localeCompare(a.version, 'en', { numeric: true });
 }
 
 function resolvePack(pack, defaultTag, releasesDownloadBase, label) {
@@ -284,8 +277,10 @@ async function loadProductReleases(product, siteConfig, runtimeIds, apiBaseUrl, 
     const anyMatch = releases.find((r) => r.channel === ch);
     channels[ch] = publishedMatch ? publishedMatch.version : anyMatch ? anyMatch.version : null;
   }
+  const latestPublished = releases.find((r) => r.published);
+  const latest = latestPublished ? latestPublished.version : releases[0] ? releases[0].version : null;
 
-  return { releases, channels, changelogItems };
+  return { releases, channels, latest, changelogItems };
 }
 
 function inferChannel(versionOrTag) {
@@ -324,7 +319,7 @@ function mergeChangelogItems(releaseItems, devlogItems) {
     }
     existing.locales = { ...(item.locales || {}), ...(existing.locales || {}) };
   }
-  return [...byKey.values()].sort(sortReleasesDesc);
+  return [...byKey.values()].sort(sortChangelogFeedDesc);
 }
 
 function extractPublishedAtUtc(markdown) {
@@ -383,7 +378,7 @@ async function copyAndIndexDevlogs(siteConfig, apiBaseUrl, outDevlogsDir) {
     }
   }
 
-  return [...byAppAndTag.values()].sort(sortReleasesDesc);
+  return [...byAppAndTag.values()].sort(sortChangelogFeedDesc);
 }
 
 async function writeJson(filePath, data) {
@@ -437,6 +432,7 @@ async function main() {
     generatedAtUtc,
     apiBaseUrl,
     releasesRepo: siteConfig.gameReleasesRepo,
+    latest: game.latest,
     channels: game.channels,
     releases: game.releases,
   });
@@ -447,6 +443,7 @@ async function main() {
     generatedAtUtc,
     apiBaseUrl,
     releasesRepo: siteConfig.launcherReleasesRepo,
+    latest: launcher.latest,
     channels: launcher.channels,
     releases: launcher.releases,
   });
