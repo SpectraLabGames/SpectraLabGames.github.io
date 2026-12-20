@@ -48,6 +48,21 @@ export interface EnabledLanguageInfo {
   contentFallback: ContentFallbackLocale;
 }
 
+export interface LanguageDialectOption {
+  code: ActiveWebLocale;
+  shortCode: string;
+  regionCode: string;
+  dialectLabel: string;
+}
+
+export interface LanguageGroupInfo {
+  id: string;
+  nativeName: string;
+  shortCode: string;
+  defaultLocale: ActiveWebLocale;
+  dialects?: readonly LanguageDialectOption[];
+}
+
 export interface EcosystemLanguageEntry {
   hubCode: EcosystemHubLocaleCode;
   languageCode: string;

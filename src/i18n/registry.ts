@@ -3,6 +3,7 @@ import type {
   ContentFallbackLocale,
   EcosystemLanguageEntry,
   EnabledLanguageInfo,
+  LanguageGroupInfo,
 } from './types';
 
 export const DEFAULT_WEB_LOCALE: ActiveWebLocale = 'ru';
@@ -171,6 +172,63 @@ export const ENABLED_LANGUAGES: readonly EnabledLanguageInfo[] = [
 export const ENABLED_LOCALE_CODES: readonly ActiveWebLocale[] = ENABLED_LANGUAGES.map(
   (item) => item.code
 );
+
+/**
+ * Two-step language picker grouping (12 base language groups covering all 17 web locales).
+ */
+export const LANGUAGE_GROUPS: readonly LanguageGroupInfo[] = [
+  { id: 'ru', nativeName: 'Русский', shortCode: 'RU', defaultLocale: 'ru' },
+  {
+    id: 'en',
+    nativeName: 'English',
+    shortCode: 'EN',
+    defaultLocale: 'en',
+    dialects: [
+      { code: 'en', shortCode: 'EN-US', regionCode: 'US', dialectLabel: 'United States' },
+      { code: 'en_gb', shortCode: 'EN-GB', regionCode: 'GB', dialectLabel: 'United Kingdom' },
+      { code: 'en_au', shortCode: 'EN-AU', regionCode: 'AU', dialectLabel: 'Australia' },
+      { code: 'en_in', shortCode: 'EN-IN', regionCode: 'IN', dialectLabel: 'India' },
+    ],
+  },
+  {
+    id: 'es',
+    nativeName: 'Español',
+    shortCode: 'ES',
+    defaultLocale: 'es',
+    dialects: [
+      { code: 'es', shortCode: 'ES-ES', regionCode: 'ES', dialectLabel: 'España' },
+      { code: 'es_mx', shortCode: 'ES-MX', regionCode: 'MX', dialectLabel: 'México' },
+    ],
+  },
+  { id: 'fr', nativeName: 'Français', shortCode: 'FR', defaultLocale: 'fr' },
+  {
+    id: 'zh',
+    nativeName: '中文',
+    shortCode: 'ZH',
+    defaultLocale: 'zh_cn',
+    dialects: [
+      { code: 'zh_cn', shortCode: 'ZH-CN', regionCode: 'CN', dialectLabel: '简体中文' },
+      { code: 'zh_tw', shortCode: 'ZH-TW', regionCode: 'TW', dialectLabel: '繁體中文' },
+    ],
+  },
+  { id: 'uk', nativeName: 'Українська', shortCode: 'UK', defaultLocale: 'uk' },
+  { id: 'be_by', nativeName: 'Беларуская', shortCode: 'BE', defaultLocale: 'be_by' },
+  { id: 'de', nativeName: 'Deutsch', shortCode: 'DE', defaultLocale: 'de' },
+  { id: 'it_it', nativeName: 'Italiano', shortCode: 'IT', defaultLocale: 'it_it' },
+  { id: 'ja_jp', nativeName: '日本語', shortCode: 'JA', defaultLocale: 'ja_jp' },
+  { id: 'ko_kr', nativeName: '한국어', shortCode: 'KO', defaultLocale: 'ko_kr' },
+  { id: 'hi_in', nativeName: 'हिन्दी', shortCode: 'HI', defaultLocale: 'hi_in' },
+] as const;
+
+export function getLanguageGroupForLocale(locale: ActiveWebLocale): LanguageGroupInfo {
+  return (
+    LANGUAGE_GROUPS.find(
+      (group) =>
+        group.defaultLocale === locale ||
+        group.dialects?.some((dialect) => dialect.code === locale)
+    ) ?? LANGUAGE_GROUPS[0]
+  );
+}
 
 /**
  * Complete registry of all 17 SpectraHub ecosystem language files (Assets/Lang/*.json).

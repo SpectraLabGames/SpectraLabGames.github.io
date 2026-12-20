@@ -1,6 +1,7 @@
 import {
   LANG_STORAGE_KEY,
   getActiveLocale,
+  getLanguageGroupForLocale,
   getLanguageInfo,
   normalizeWebLocale,
   t,
@@ -120,6 +121,22 @@ export function applyDomTranslations(rawLocale: string | ActiveWebLocale, persis
     btn.classList.toggle('is-active', isMatch);
   });
 
+  const activeGroup = getLanguageGroupForLocale(locale);
+  const activeDialect = activeGroup.dialects?.find((dialect) => dialect.code === locale);
+  document.querySelectorAll<HTMLElement>('[data-open-group]').forEach((btn) => {
+    const isGroupMatch = btn.getAttribute('data-open-group') === activeGroup.id;
+    btn.setAttribute('aria-selected', isGroupMatch ? 'true' : 'false');
+    btn.classList.toggle('is-active', isGroupMatch);
+
+    const badgeEl = btn.querySelector<HTMLElement>('[data-group-badge]');
+    if (badgeEl) {
+      const defaultCount = badgeEl.dataset.defaultCount || '';
+      const showRegion = Boolean(isGroupMatch && activeDialect);
+      badgeEl.textContent = showRegion && activeDialect ? activeDialect.regionCode : defaultCount;
+      badgeEl.classList.toggle('is-region', showRegion);
+    }
+  });
+
   root.classList.remove('i18n-pending');
   window.dispatchEvent(new CustomEvent(LANG_CHANGE_EVENT, { detail: { locale } }));
   return locale;
@@ -147,7 +164,23 @@ export function initLanguagePicker(): void {
   const menuEl = document.getElementById('site-lang-menu');
   if (!root || !toggleBtn || !menuEl) return;
 
+  const groupsStep = menuEl.querySelector<HTMLElement>('[data-lang-step="groups"]');
+  const dialectPanels = Array.from(
+    menuEl.querySelectorAll<HTMLElement>('[data-lang-group-panel]')
+  );
+
+  const showStep = (groupId: string | null) => {
+    if (groupsStep) {
+      groupsStep.hidden = groupId !== null;
+    }
+    dialectPanels.forEach((panel) => {
+      panel.hidden = panel.getAttribute('data-lang-group-panel') !== groupId;
+    });
+    menuEl.scrollTop = 0;
+  };
+
   const setMenuOpen = (open: boolean) => {
+    showStep(null);
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuEl.hidden = !open;
     root.classList.toggle('is-open', open);
@@ -157,6 +190,30 @@ export function initLanguagePicker(): void {
     event.stopPropagation();
     const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
     setMenuOpen(!isOpen);
+  });
+
+  menuEl.querySelectorAll<HTMLElement>('[data-open-group]').forEach((groupBtn) => {
+    groupBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const groupId = groupBtn.getAttribute('data-open-group');
+      if (!groupId) return;
+      showStep(groupId);
+      const panel = dialectPanels.find(
+        (item) => item.getAttribute('data-lang-group-panel') === groupId
+      );
+      panel?.querySelector<HTMLElement>('[data-lang-back]')?.focus();
+    });
+  });
+
+  menuEl.querySelectorAll<HTMLElement>('[data-lang-back]').forEach((backBtn) => {
+    backBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const groupId = backBtn.getAttribute('data-lang-back');
+      showStep(null);
+      if (groupId) {
+        menuEl.querySelector<HTMLElement>(`[data-open-group="${groupId}"]`)?.focus();
+      }
+    });
   });
 
   menuEl.querySelectorAll<HTMLElement>('[data-set-lang]').forEach((option) => {

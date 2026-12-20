@@ -1,7 +1,15 @@
 ---
-import { DEFAULT_WEB_LOCALE, ENABLED_LANGUAGES, getLanguageInfo, t } from '../i18n';
+import {
+  DEFAULT_WEB_LOCALE,
+  LANGUAGE_GROUPS,
+  getLanguageGroupForLocale,
+  getLanguageInfo,
+  t,
+} from '../i18n';
 
 const defaultLang = getLanguageInfo(DEFAULT_WEB_LOCALE);
+const defaultGroup = getLanguageGroupForLocale(DEFAULT_WEB_LOCALE);
+const dialectGroups = LANGUAGE_GROUPS.filter((group) => Boolean(group.dialects?.length));
 ---
 
 <div class="lang-picker" id="site-lang-picker">
@@ -9,7 +17,7 @@ const defaultLang = getLanguageInfo(DEFAULT_WEB_LOCALE);
     type="button"
     class="lang-picker-btn"
     id="site-lang-toggle"
-    aria-haspopup="listbox"
+    aria-haspopup="dialog"
     aria-expanded="false"
     aria-controls="site-lang-menu"
     aria-label={t(DEFAULT_WEB_LOCALE, 'nav.languageSwitcherAria')}
@@ -52,39 +60,147 @@ const defaultLang = getLanguageInfo(DEFAULT_WEB_LOCALE);
   <div
     class="lang-picker-menu"
     id="site-lang-menu"
-    role="listbox"
+    role="dialog"
     aria-label={t(DEFAULT_WEB_LOCALE, 'nav.languageSwitcherAria')}
     data-i18n-aria="nav.languageSwitcherAria"
     hidden
   >
-    {
-      ENABLED_LANGUAGES.map((lang) => (
-        <button
-          type="button"
-          class={`lang-option${lang.code === DEFAULT_WEB_LOCALE ? ' is-active' : ''}`}
-          role="option"
-          data-set-lang={lang.code}
-          aria-selected={lang.code === DEFAULT_WEB_LOCALE ? 'true' : 'false'}
-        >
-          <span class="lang-option-native">{lang.nativeName}</span>
-          <span class="lang-option-meta">
-            <span class="lang-option-code">{lang.shortCode}</span>
-            <svg
-              class="lang-option-check"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+    <div
+      class="lang-picker-step"
+      data-lang-step="groups"
+      role="listbox"
+      aria-label={t(DEFAULT_WEB_LOCALE, 'nav.languageSwitcherAria')}
+      data-i18n-aria="nav.languageSwitcherAria"
+    >
+      {
+        LANGUAGE_GROUPS.map((group) => {
+          if (group.dialects?.length) {
+            const isGroupActive = defaultGroup.id === group.id;
+            const activeDialect = group.dialects.find((d) => d.code === DEFAULT_WEB_LOCALE);
+            return (
+              <button
+                type="button"
+                class={`lang-option lang-option-group${isGroupActive ? ' is-active' : ''}`}
+                role="option"
+                data-open-group={group.id}
+                aria-haspopup="true"
+                aria-selected={isGroupActive ? 'true' : 'false'}
+              >
+                <span class="lang-option-native">{group.nativeName}</span>
+                <span class="lang-option-meta">
+                  <span
+                    class={`lang-option-badge${isGroupActive ? ' is-region' : ''}`}
+                    data-group-badge={group.id}
+                    data-default-count={String(group.dialects.length)}
+                  >
+                    {isGroupActive && activeDialect
+                      ? activeDialect.regionCode
+                      : String(group.dialects.length)}
+                  </span>
+                  <svg
+                    class="lang-option-check"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span class="lang-option-arrow" aria-hidden="true">›</span>
+                </span>
+              </button>
+            );
+          }
+
+          const isSingleActive = group.defaultLocale === DEFAULT_WEB_LOCALE;
+          return (
+            <button
+              type="button"
+              class={`lang-option${isSingleActive ? ' is-active' : ''}`}
+              role="option"
+              data-set-lang={group.defaultLocale}
+              aria-selected={isSingleActive ? 'true' : 'false'}
             >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-          </span>
-        </button>
+              <span class="lang-option-native">{group.nativeName}</span>
+              <span class="lang-option-meta">
+                <span class="lang-option-code">{group.shortCode}</span>
+                <svg
+                  class="lang-option-check"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+            </button>
+          );
+        })
+      }
+    </div>
+
+    {
+      dialectGroups.map((group) => (
+        <div
+          class="lang-picker-step lang-picker-dialects"
+          data-lang-step="dialects"
+          data-lang-group-panel={group.id}
+          hidden
+        >
+          <button
+            type="button"
+            class="lang-back-btn"
+            data-lang-back={group.id}
+            aria-label={`← ${group.nativeName}`}
+          >
+            <span class="lang-back-arrow" aria-hidden="true">←</span>
+            <span class="lang-back-title">{group.nativeName}</span>
+          </button>
+          <div class="lang-dialect-list" role="listbox" aria-label={group.nativeName}>
+            {group.dialects!.map((dialect) => {
+              const isDialectActive = dialect.code === DEFAULT_WEB_LOCALE;
+              return (
+                <button
+                  type="button"
+                  class={`lang-option${isDialectActive ? ' is-active' : ''}`}
+                  role="option"
+                  data-set-lang={dialect.code}
+                  aria-selected={isDialectActive ? 'true' : 'false'}
+                >
+                  <span class="lang-option-native">{dialect.dialectLabel}</span>
+                  <span class="lang-option-meta">
+                    <span class="lang-option-code">{dialect.shortCode}</span>
+                    <svg
+                      class="lang-option-check"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       ))
     }
   </div>
