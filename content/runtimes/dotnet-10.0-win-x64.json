@@ -1,20 +1,27 @@
 {
-  "id": "dotnet-10.0-win-x64",
-  "name": ".NET 10.0 Desktop Runtime (win-x64)",
-  "runtimeFamily": "dotnet",
-  "majorMinor": "10.0",
-  "version": "10.0.0",
-  "rid": "win-x64",
-  "releaseTag": "runtime-dotnet10",
-  "fileName": "dotnet-10.0-win-x64.zip",
-  "archiveFormat": "zip",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "sizeBytes": 0,
-  "installArgs": ["/install", "/quiet", "/norestart"],
-  "detection": {
-    "command": "dotnet",
-    "args": ["--list-runtimes"],
-    "expectedPrefix": "Microsoft.WindowsDesktop.App 10.0."
-  },
-  "placeholder": true
+    "id":  "dotnet-10.0-win-x64",
+    "name":  ".NET 10.0 Runtime (win-x64)",
+    "runtimeFamily":  "dotnet",
+    "majorMinor":  "10.0",
+    "version":  "10.0.10",
+    "rid":  "win-x64",
+    "releaseTag":  "runtime-dotnet-10.0-win-x64",
+    "fileName":  "dotnet-10.0-win-x64.zip",
+    "archiveFormat":  "zip",
+    "downloadUrl":  "https://github.com/SpectraLabGames/SpectraHub-Releases/releases/download/runtime-dotnet-10.0-win-x64/dotnet-10.0-win-x64.zip",
+    "sha256":  "3790a719b4a47d7e9de67f82a81f5dd6b60e121ec35c53ef936369b09fa1e5e3",
+    "sizeBytes":  35686273,
+    "installArgs":  [
+                        "/install",
+                        "/quiet",
+                        "/norestart"
+                    ],
+    "detection":  {
+                      "command":  "dotnet",
+                      "args":  [
+                                   "--list-runtimes"
+                               ],
+                      "expectedPrefix":  "Microsoft.NETCore.App 10.0."
+                  },
+    "placeholder":  false
 }
