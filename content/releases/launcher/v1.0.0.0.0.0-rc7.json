@@ -1,0 +1,38 @@
+{
+    "version":  "1.0.0.0.0.0-rc7",
+    "tag":  "v1.0.0.0.0.0-rc7",
+    "channel":  "beta",
+    "published":  true,
+    "publishedAtUtc":  "2026-12-20T00:00:00Z",
+    "requiredRuntimeId":  "dotnet-10.0-win-x64",
+    "mandatory":  false,
+    "minSupportedVersion":  null,
+    "title":  {
+                  "ru":  "SpectraHub 1.0.0.0.0.0-rc7",
+                  "en":  "SpectraHub 1.0.0.0.0.0-rc7"
+              },
+    "summary":  {
+                    "ru":  "Автономный релиз лаунчера SpectraHub 1.0.0.0.0.0-rc7 (отдельная установка .NET не требуется).",
+                    "en":  "Self-contained SpectraHub 1.0.0.0.0.0-rc7 launcher release (no separate .NET installation required)."
+                },
+    "artifacts":  [
+                      {
+                          "rid":  "win-x64",
+                          "releaseTag":  "v1.0.0.0.0.0-rc7",
+                          "fileName":  "SpectraHub-1.0.0.0.0.0-rc7-win-x64.zip",
+                          "url":  "https://github.com/SpectraLabGames/SpectraHub-Releases/releases/download/v1.0.0.0.0.0-rc7/SpectraHub-1.0.0.0.0.0-rc7-win-x64.zip",
+                          "sha256":  "bc80c34a960e7d61cbcdeca927e152025c0819b572968b4f56da4ecc996542a2",
+                          "sizeBytes":  48868419,
+                          "archiveFormat":  "zip",
+                          "entryPoint":  "SpectraHub.exe",
+                          "placeholder":  false
+                      }
+                  ],
+    "installer":  {
+                      "fileName":  "SpectraHub-1.0.0.0.0.0-rc7-Setup.exe",
+                      "url":  "https://github.com/SpectraLabGames/SpectraHub-Releases/releases/download/v1.0.0.0.0.0-rc7/SpectraHub-1.0.0.0.0.0-rc7-Setup.exe",
+                      "sha256":  "118a72cfc29a742f144fdb542ac972ffba321bbd37e59f34a79993751f28753d",
+                      "sizeBytes":  37260760,
+                      "placeholder":  false
+                  }
+}
