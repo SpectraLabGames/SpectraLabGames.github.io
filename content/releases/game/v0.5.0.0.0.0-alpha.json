@@ -1,0 +1,60 @@
+{
+    "version":  "0.5.0.0.0.0-alpha",
+    "tag":  "v0.5.0.0.0.0-alpha",
+    "channel":  "alpha",
+    "published":  true,
+    "publishedAtUtc":  "2026-12-21T00:00:00Z",
+    "requiredRuntimeId":  "dotnet-10.0-win-x64",
+    "minLauncherVersion":  "1.0.0.0.0.0-rc8",
+    "title":  {
+                  "ru":  "VoxelEvolution 0.5.0.0.0.0-alpha",
+                  "en":  "VoxelEvolution 0.5.0.0.0.0-alpha"
+              },
+    "summary":  {
+                    "ru":  "Модульная сборка VoxelEvolution 0.5.0.0.0.0-alpha для SpectraHub.",
+                    "en":  "Modular VoxelEvolution 0.5.0.0.0.0-alpha build for SpectraHub."
+                },
+    "binPack":  {
+                    "id":  "bin-win-x64",
+                    "rid":  "win-x64",
+                    "releaseTag":  "v0.5.0.0.0.0-alpha",
+                    "fileName":  "VoxelEvolution-0.5.0.0.0.0-alpha-bin-win-x64.zip",
+                    "size":  3744143,
+                    "sizeBytes":  3744143,
+                    "sha256":  "fb4ae22b1f8c74af03d19151e2a569346de2387ffeabd124ddc405f41fb88cb4",
+                    "entryPoint":  "VoxelEvolution.exe"
+                },
+    "assetPacks":  [
+                       {
+                           "id":  "assets-data",
+                           "releaseTag":  "v0.5.0.0.0.0-alpha",
+                           "fileName":  "VoxelEvolution-0.5.0.0.0.0-alpha-assets-data.zip",
+                           "size":  177061,
+                           "sizeBytes":  177061,
+                           "sha256":  "ff839195f960e5e2752c6deafe974faa32d26e8fedd35fc24110d58c08cd49ad"
+                       },
+                       {
+                           "id":  "assets-textures",
+                           "releaseTag":  "v0.5.0.0.0.0-alpha",
+                           "fileName":  "VoxelEvolution-0.5.0.0.0.0-alpha-assets-textures.zip",
+                           "size":  152666,
+                           "sizeBytes":  152666,
+                           "sha256":  "2c9e591d91a90bf083a5a6d05344a67216fe3772619d82b24c073986bef91564"
+                       },
+                       {
+                           "id":  "assets-audio",
+                           "releaseTag":  "v0.5.0.0.0.0-alpha",
+                           "fileName":  "VoxelEvolution-0.5.0.0.0.0-alpha-assets-audio.zip",
+                           "size":  4250964,
+                           "sizeBytes":  4250964,
+                           "sha256":  "471b087899e0b867c52fb67d7e02873f8d2b0d7897b84db566fadd874e54f027"
+                       }
+                   ],
+    "assetIndex":  {
+                       "releaseTag":  "v0.5.0.0.0.0-alpha",
+                       "fileName":  "VoxelEvolution-0.5.0.0.0.0-alpha-asset-index.json",
+                       "size":  105523,
+                       "sizeBytes":  105523,
+                       "sha256":  "8eafa951991c2438fa1056d49986263e222f17abdf44a89469b03fd041348080"
+                   }
+}
